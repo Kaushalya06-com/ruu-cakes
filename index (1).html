@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ruu Cake | Handcrafted Cakes & Gourmet Cupcakes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cocoa: '#2D1B19',
+            plum: '#9D174D',
+            sage: '#E8F5E9',
+            cream: '#FEF3C7',
+            lavender: '#F5F3FF',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #E8F5E9 0%, #FEF3C7 48%, #F5F3FF 100%);
+      color: #2D1B19;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .glass {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(75px);
+      opacity: 0.48;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .card-hover { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease; }
+    @media (hover: hover) {
+      .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 40px -14px rgba(157, 23, 77, 0.22);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-slow { animation: floatSlow 5s ease-in-out infinite; }
+    .float-delayed { animation: floatSlow 6s ease-in-out 1.5s infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+  <!-- Ambient Pastel Blobs -->
+  <div class="blob w-72 h-72 bg-emerald-200 top-10 -left-16"></div>
+  <div class="blob w-80 h-80 bg-amber-200 top-1/3 -right-20"></div>
+  <div class="blob w-96 h-96 bg-purple-200 bottom-10 left-1/4"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-[#2D1B19] text-amber-100 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>📍 10/1, Katulande, Dekatana • Open Daily 8:00 AM – 8:00 PM</span>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline text-emerald-300 font-semibold">Promo: <strong>RUU10</strong> (10% off) • <strong>SWEET500</strong> (Rs. 500 off)</span>
+        <a href="https://wa.me/94779853247?text=Hi%20Ruu%20Cake!%20I%20would%20like%20to%20inquire%20about%20a%20cake." target="_blank" rel="noopener noreferrer" class="underline text-amber-300 font-bold">💬 077 985 3247</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="glass sticky top-0 z-40 border-b border-white/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#9D174D] to-amber-500 flex items-center justify-center text-white text-xl shadow-md">🎂</div>
+        <div>
+          <span class="font-display text-xl sm:text-2xl font-extrabold text-[#2D1B19]">Ruu Cake</span>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-[#9D174D] -mt-1">Artisanal Bakery</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#2D1B19]">
+        <a href="#showcase" class="hover:text-[#9D174D] transition">Real Creations</a>
+        <a href="#about" class="hover:text-[#9D174D] transition">About</a>
+        <a href="#catalog" class="hover:text-[#9D174D] transition">Menu</a>
+        <a href="#payments" class="hover:text-[#9D174D] transition">Payments</a>
+        <a href="#marketing" class="hover:text-[#9D174D] transition">Offers</a>
+        <a href="#reviews" class="hover:text-[#9D174D] transition">Reviews</a>
+        <a href="#contact" class="hover:text-[#9D174D] transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openTrackModal()" class="hidden sm:flex items-center gap-1.5 bg-white/85 hover:bg-white border border-purple-200 text-[#2D1B19] px-3 py-2 rounded-full text-xs font-bold transition cursor-pointer">
+          <span>📦 Track</span>
+        </button>
+        <button onclick="toggleWishlistOnly()" id="wishlist-nav-btn" class="flex items-center gap-1 bg-white/85 hover:bg-white border border-pink-200 text-[#9D174D] px-3 py-2 rounded-full text-xs font-bold transition cursor-pointer">
+          <span>♥</span>
+          <span id="wishlist-badge">0</span>
+        </button>
+        <button onclick="toggleCart(true)" class="flex items-center gap-1.5 bg-[#9D174D] hover:bg-pink-900 text-white px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-md transition cursor-pointer">
+          <span>🛒 Cart</span>
+          <span id="cart-badge" class="bg-amber-300 text-[#2D1B19] text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="py-10 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 glass border border-emerald-200 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-900 shadow-xs">
+          <span>✨ 50% Advance Bank Transfer or Cash on Delivery</span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-[#2D1B19]">
+          Handcrafted Cakes for <span class="text-[#9D174D] italic">Every Moment</span>
+        </h1>
+        <p class="text-sm sm:text-base text-stone-700 leading-relaxed max-w-xl">
+          Custom bento cakes, floral butterfly creations, luxury drip cakes, and simple everyday bakes—freshly crafted in <strong>10/1, Katulande, Dekatana</strong>. Personalize online and confirm instantly via WhatsApp.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#catalog" class="bg-[#9D174D] hover:bg-pink-900 text-white px-6 py-3.5 rounded-full font-bold text-sm shadow-lg transition">Explore Our Menu 🍰</a>
+          <a href="https://wa.me/94779853247?text=Hi%20Ruu%20Cake!%20I%20want%20to%20place%20a%20cake%20order." target="_blank" rel="noopener noreferrer" class="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3.5 rounded-full font-bold text-sm shadow-lg transition">WhatsApp 077 985 3247</a>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-stone-300/60 max-w-md">
+          <div><p class="font-display text-2xl font-bold text-[#9D174D]">30</p><p class="text-xs text-stone-600">Signature & Everyday Bakes</p></div>
+          <div><p class="font-display text-2xl font-bold text-emerald-700">50%</p><p class="text-xs text-stone-600">Advance Booking Deposit</p></div>
+          <div><p class="font-display text-2xl font-bold text-amber-700">4.9 ★</p><p class="text-xs text-stone-600">Customer Rating</p></div>
+        </div>
+      </div>
+
+      <!-- Unique Asymmetric Real-Photo Hero Collage -->
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4 items-center">
+        <div class="space-y-4">
+          <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-emerald-50 float-slow">
+            <img src="WhatsApp Image 2026-12-30 at 00.13.53.jpeg" onerror="this.src='https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=800&q=80'" alt="Ruu Cake Lavender Butterfly Floral Cake" class="w-full h-full object-cover" />
+          </div>
+          <div class="glass p-3.5 rounded-2xl border border-white/90 shadow-sm">
+            <p class="text-xs font-bold text-[#2D1B19]">🦋 Real Ruu Cake Bake</p>
+            <p class="text-[11px] text-stone-600">Custom messages & fresh flowers</p>
+          </div>
+        </div>
+        <div class="space-y-4 pt-6">
+          <div class="bg-[#2D1B19] text-amber-200 p-4 rounded-2xl shadow-lg">
+            <p class="text-[10px] uppercase tracking-wider font-bold">Direct Order Line</p>
+            <p class="text-lg font-extrabold">077 985 3247</p>
+          </div>
+          <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-purple-50 float-delayed">
+            <img src="WhatsApp Image 2026-12-30 at 00.12.57 (1).jpeg" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'" alt="Ruu Cake Luxury Chocolate Drip Dad Cake" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Real Creations Gallery Strip -->
+  <section id="showcase" class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#9D174D]">Fresh From Our Dekatana Kitchen</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-0.5">Our Real Custom Creations ✨</h2>
+      </div>
+      <button onclick="selectCategory('Signature Real Cakes'); document.getElementById('catalog').scrollIntoView({behavior:'smooth'});" class="text-xs font-bold text-[#9D174D] underline cursor-pointer self-start sm:self-auto">View All 7 Real Designs →</button>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+      <button onclick="openCustomModal(24)" class="group rounded-2xl overflow-hidden shadow-md border-2 border-white bg-white aspect-square cursor-pointer">
+        <img src="WhatsApp Image 2026-12-30 at 00.13.54.jpeg" alt="Heart Bento Cake" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
+      </button>
+      <button onclick="openCustomModal(25)" class="group rounded-2xl overflow-hidden shadow-md border-2 border-white bg-white aspect-square cursor-pointer">
+        <img src="WhatsApp Image 2026-12-30 at 00.13.53.jpeg" alt="Butterfly Floral Cake" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
+      </button>
+      <button onclick="openCustomModal(26)" class="group rounded-2xl overflow-hidden shadow-md border-2 border-white bg-white aspect-square cursor-pointer">
+        <img src="WhatsApp Image 2026-12-30 at 00.12.57 (1).jpeg" alt="Luxury Dad Drip Cake" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
+      </button>
+      <button onclick="openCustomModal(27)" class="group rounded-2xl overflow-hidden shadow-md border-2 border-white bg-white aspect-square cursor-pointer">
+        <img src="WhatsApp Image 2026-12-30 at 00.12.57.jpeg" alt="Sky Blue Pearl Cake" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
+      </button>
+      <button onclick="openCustomModal(28)" class="group rounded-2xl overflow-hidden shadow-md border-2 border-white bg-white aspect-square cursor-pointer">
+        <img src="WhatsApp Image 2026-12-30 at 00.12.55 (2).jpeg" alt="Congrats Gold Bento Cake" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
+      </button>
+      <button onclick="openCustomModal(29)" class="group rounded-2xl overflow-hidden shadow-md border-2 border-white bg-white aspect-square cursor-pointer">
+        <img src="WhatsApp Image 2026-12-30 at 00.12.55 (1).jpeg" alt="22nd Silver Pearl Birthday Cake" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
+      </button>
+      <button onclick="openCustomModal(30)" class="group rounded-2xl overflow-hidden shadow-md border-2 border-white bg-white aspect-square cursor-pointer col-span-2 sm:col-span-1">
+        <img src="WhatsApp Image 2026-12-30 at 00.12.55.jpeg" alt="Sunny Golden Rosette Cake" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
+      </button>
+    </div>
+  </section>
+
+  <!-- Pillar 1: About Us -->
+  <section id="about" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#9D174D]">Pillar 1 • Company Information</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1">About Ruu Cake</h2>
+      <p class="text-sm text-stone-700 mt-2">Founded in Dekatana as a community-focused artisanal bakery blending homemade warmth with convenient online ordering.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="glass rounded-3xl p-6 border border-white/80 shadow-sm">
+        <p class="text-2xl mb-2">🌟</p>
+        <h3 class="font-display text-xl font-bold mb-2">Our Vision</h3>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">To be the most trusted local online bakery in the Gampaha district, known for fresh ingredients, creative everyday designs, and effortless digital ordering.</p>
+      </div>
+      <div class="glass rounded-3xl p-6 border border-white/80 shadow-sm">
+        <p class="text-2xl mb-2">🎯</p>
+        <h3 class="font-display text-xl font-bold mb-2">Our Mission</h3>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">To bake hygienic, customizable cakes and cupcakes to order while delivering personal customer service through WhatsApp, transparent pricing, and timely local pickup/delivery.</p>
+      </div>
+      <div class="glass rounded-3xl p-6 border border-white/80 shadow-sm">
+        <p class="text-2xl mb-2">💡</p>
+        <h3 class="font-display text-xl font-bold mb-2">Value Proposition</h3>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">Affordable quality across custom bento cakes, celebration designs, and simple everyday bakes—serving families, students, and birthday hosts around Dekatana.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 2: Product & Service Catalog (30 Designs) -->
+  <section id="catalog" class="py-12 glass border-y border-white/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#9D174D]">Pillar 2 • Products & Services</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1">Our Cake & Cupcake Menu</h2>
+        <p class="text-sm text-stone-700 mt-2">Browse our <strong>7 Signature Real Cakes</strong> plus 23 classic & everyday designs. Tap any item to customize size, flavor, extras, and greeting.</p>
+      </div>
+
+      <!-- Search & Sort -->
+      <div class="flex flex-col md:flex-row gap-3 mb-5 bg-white/90 p-4 rounded-2xl shadow-sm border border-emerald-100">
+        <input type="text" id="search-input" oninput="filterProducts()" placeholder="🔍 Search Bento, Butterfly, Dad Cake, Blue Pearl, Butter Cake..." class="flex-1 px-4 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#9D174D]" />
+        <div class="flex items-center gap-2">
+          <label for="sort-select" class="text-xs font-bold text-stone-600 whitespace-nowrap">Sort:</label>
+          <select id="sort-select" onchange="filterProducts()" class="px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm font-semibold bg-white">
+            <option value="featured">Featured (Real Cakes First)</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"></div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <div id="empty-state" class="hidden text-center py-12 bg-white/80 rounded-3xl border border-stone-200">
+        <p class="text-4xl mb-2">🧁</p>
+        <h3 class="font-display text-xl font-bold">No matching designs found</h3>
+        <button onclick="resetFilters()" class="mt-3 bg-[#9D174D] text-white px-5 py-2.5 rounded-full text-xs font-bold cursor-pointer">Show All Designs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 3: Payment Options (50% Bank Transfer Advance + Cash on Delivery) -->
+  <section id="payments" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#9D174D]">Pillar 3 • Payment Options</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1">Simple & Trusted Payments</h2>
+      <p class="text-sm text-stone-700 mt-2">We keep ordering clear and safe with just two easy payment methods—automatically calculated inside your shopping cart.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div class="glass p-6 sm:p-8 rounded-3xl border-2 border-emerald-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-3xl">🏦</span>
+          <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-3 py-1 rounded-full uppercase">Most Popular</span>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-[#2D1B19]">Bank Transfer (50% Advance)</h3>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+          Confirm your custom cake order by transferring <strong>50% of the total price in advance</strong> to our bank account. Pay the remaining <strong>50% balance</strong> upon pickup or delivery. Send your transfer slip via WhatsApp (<strong>077 985 3247</strong>).
+        </p>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-900">
+          <strong>Auto-Calculated in Cart:</strong> When you select <em>Bank Transfer (50% Advance)</em>, your cart automatically splits your exact 50% advance amount and 50% remaining balance!
+        </div>
+      </div>
+
+      <div class="glass p-6 sm:p-8 rounded-3xl border-2 border-amber-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-3xl">💵</span>
+          <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-3 py-1 rounded-full uppercase">Pay on Hand</span>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-[#2D1B19]">Cash on Delivery / Pickup</h3>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+          Prefer paying in cash? Choose <strong>Cash on Delivery (COD)</strong> when ordering around Katulande & Dekatana, and settle the full amount conveniently when you receive your fresh cake.
+        </p>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900">
+          <strong>Zero Hidden Fees:</strong> Free pickup at <strong>10/1, Katulande, Dekatana</strong> or flat Rs. 350 local delivery.
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-[#2D1B19] text-white rounded-3xl p-6 grid sm:grid-cols-4 gap-4 text-xs">
+      <div><span class="text-amber-300 font-bold">1. Customize</span><p class="text-stone-300 mt-1">Select size, flavor & greeting message.</p></div>
+      <div><span class="text-amber-300 font-bold">2. Apply Promo</span><p class="text-stone-300 mt-1">Use <strong>RUU10</strong> or <strong>SWEET500</strong> in cart.</p></div>
+      <div><span class="text-amber-300 font-bold">3. Pick Payment</span><p class="text-stone-300 mt-1"><strong>50% Bank Transfer Advance</strong> or <strong>Cash on Delivery</strong>.</p></div>
+      <div><span class="text-amber-300 font-bold">4. Confirm on WhatsApp</span><p class="text-stone-300 mt-1">Tap send to <strong>077 985 3247</strong>.</p></div>
+    </div>
+  </section>
+
+  <!-- Pillar 4: Digital Marketing & Offers -->
+  <section id="marketing" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8 border border-white/80 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9D174D]">Pillar 4 • Digital Marketing & Promotions</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Active Promo Codes & Strategy</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+            <p class="text-xs font-bold text-emerald-800 uppercase">Code: RUU10</p>
+            <p class="font-display text-xl font-bold mt-1">10% Off Your Order</p>
+            <p class="text-xs text-stone-600 mt-1">Valid on all cakes & cupcake boxes inside the shopping cart.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <p class="text-xs font-bold text-amber-800 uppercase">Code: SWEET500</p>
+            <p class="font-display text-xl font-bold mt-1">Rs. 500 Flat Discount</p>
+            <p class="text-xs text-stone-600 mt-1">Valid on orders of Rs. 3,000 or more.</p>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3 text-xs">
+          <div class="bg-white/80 p-3.5 rounded-xl border border-stone-100"><strong>Social Media:</strong> Reels & birthday showcases on Instagram, TikTok & Facebook.</div>
+          <div class="bg-white/80 p-3.5 rounded-xl border border-stone-100"><strong>Local SEO:</strong> Optimized for "custom cakes in Dekatana & Katulande".</div>
+          <div class="bg-white/80 p-3.5 rounded-xl border border-stone-100"><strong>Email & Loyalty:</strong> Monthly flavor drops & Sweet Rewards points.</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-gradient-to-br from-[#9D174D] to-purple-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg">
+        <div>
+          <span class="inline-block bg-white/20 px-3 py-1 rounded-full text-[11px] font-bold uppercase">Newsletter & Rewards</span>
+          <h3 class="font-display text-2xl font-bold mt-3">Join the Ruu Cake Club 💌</h3>
+          <p class="text-xs sm:text-sm text-pink-100 mt-2">Get seasonal cupcake launches, birthday reminders, and exclusive discount codes straight to your inbox.</p>
+        </div>
+        <form onsubmit="subscribeNewsletter(event)" class="mt-5 space-y-3">
+          <input type="email" id="news-email" required placeholder="Enter your email address" class="w-full px-4 py-3 rounded-xl text-stone-900 text-sm focus:outline-none" />
+          <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-[#2D1B19] font-bold py-3 rounded-xl text-sm transition cursor-pointer">Subscribe & Unlock Rewards</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 5: Reviews, Feedback & FAQ -->
+  <section id="reviews" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9D174D]">Pillar 5 • Customer Engagement</span>
+          <h2 class="font-display text-3xl font-extrabold mt-1">Reviews & FAQs</h2>
+        </div>
+        <div id="reviews-list" class="space-y-3"></div>
+        <div class="pt-4 space-y-2.5">
+          <h3 class="font-display text-xl font-bold">Frequently Asked Questions</h3>
+          <div id="faq-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="glass rounded-3xl p-6 border border-white/80 shadow-md lg:sticky lg:top-24">
+          <h3 class="font-display text-xl font-bold mb-1">Leave a Review ✨</h3>
+          <p class="text-xs text-stone-600 mb-4">Share your Ruu Cake experience with other buyers.</p>
+          <form id="review-form" onsubmit="submitReview(event)" class="space-y-3">
+            <input type="text" id="rev-name" required placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white" />
+            <input type="text" id="rev-item" placeholder="Cake / Cupcake Ordered" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white" />
+            <div id="star-selector" class="flex gap-1.5 text-2xl cursor-pointer select-none">
+              <span data-star="1" onclick="setRating(1)" class="text-amber-500">★</span>
+              <span data-star="2" onclick="setRating(2)" class="text-amber-500">★</span>
+              <span data-star="3" onclick="setRating(3)" class="text-amber-500">★</span>
+              <span data-star="4" onclick="setRating(4)" class="text-amber-500">★</span>
+              <span data-star="5" onclick="setRating(5)" class="text-amber-500">★</span>
+            </div>
+            <input type="hidden" id="rev-rating" value="5" />
+            <textarea id="rev-comment" rows="3" required placeholder="Write your review *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white"></textarea>
+            <button type="submit" class="w-full bg-[#9D174D] hover:bg-pink-900 text-white font-bold py-3 rounded-xl text-sm cursor-pointer">Post Review</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 6: Contact Information -->
+  <section id="contact" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="glass rounded-3xl p-6 sm:p-10 border border-white/80 shadow-md grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#9D174D]">Pillar 6 • Contact Information</span>
+        <h2 class="font-display text-3xl font-extrabold">Visit or Message Ruu Cake</h2>
+        <div class="space-y-2.5 text-sm text-stone-700">
+          <p>📍 <strong>Address:</strong> 10/1, Katulande, Dekatana</p>
+          <p>📱 <strong>Phone / WhatsApp:</strong> <a href="https://wa.me/94779853247" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold underline">077 985 3247</a></p>
+          <p>✉️ <strong>Email:</strong> hello@ruucake.lk</p>
+          <p>🕒 <strong>Hours:</strong> Daily, 8:00 AM – 8:00 PM</p>
+          <p>🌐 <strong>Socials:</strong> Instagram • Facebook • TikTok (@ruucake.lk)</p>
+        </div>
+      </div>
+      <form onsubmit="submitInquiry(event)" class="lg:col-span-7 space-y-3">
+        <h3 class="font-display text-xl font-bold">Send an Inquiry</h3>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input type="text" id="inq-name" required placeholder="Your Name *" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-sm bg-white" />
+          <input type="tel" id="inq-phone" required placeholder="Phone / WhatsApp *" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-sm bg-white" />
+        </div>
+        <textarea id="inq-msg" rows="3" required placeholder="Ask about custom themes, flavors, or bulk cupcake orders..." class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-sm bg-white"></textarea>
+        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl text-sm cursor-pointer">Send Inquiry via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#2D1B19] text-stone-300 py-8 px-4 text-center text-xs mt-auto">
+    <p class="font-display text-lg text-white font-bold mb-1">Ruu Cake — 10/1, Katulande, Dekatana</p>
+    <p>© 2026 Ruu Cake • MGS 2204 E-Commerce Group Assignment • WhatsApp: 077 985 3247</p>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-white/80 px-2 py-2 flex items-center justify-around shadow-lg text-[11px] font-bold">
+    <a href="#catalog" class="flex flex-col items-center text-[#2D1B19]"><span>🍰</span>Menu</a>
+    <a href="#showcase" class="flex flex-col items-center text-[#2D1B19]"><span>📸</span>Gallery</a>
+    <button onclick="toggleCart(true)" class="flex flex-col items-center text-[#9D174D] cursor-pointer"><span>🛒</span>Cart (<span id="mobile-cart-count">0</span>)</button>
+    <button onclick="openTrackModal()" class="flex flex-col items-center text-[#2D1B19] cursor-pointer"><span>📦</span>Track</button>
+    <button onclick="toggleChat(true)" class="flex flex-col items-center text-emerald-700 cursor-pointer"><span>🤖</span>Chat</button>
+  </nav>
+
+  <!-- Floating AI Assistant Button (Desktop) -->
+  <button onclick="toggleChat(true)" class="hidden md:flex fixed bottom-6 right-6 z-30 bg-[#9D174D] hover:bg-pink-900 text-white px-4 py-3 rounded-full shadow-xl items-center gap-2 text-sm font-bold cursor-pointer">
+    <span>🤖</span><span>Ruu Cake AI</span>
+  </button>
+
+  <!-- Customization Modal -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="grid md:grid-cols-12">
+        <div class="md:col-span-5 relative h-56 md:h-auto">
+          <img id="modal-img" src="" alt="Cake" class="w-full h-full object-cover" />
+          <button onclick="closeCustomModal()" class="md:hidden absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-[#2D1B19] font-bold cursor-pointer">✕</button>
+        </div>
+        <div class="md:col-span-7 p-5 space-y-3.5">
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <h3 id="modal-title" class="font-display text-xl font-bold"></h3>
+              <p id="modal-desc" class="text-xs text-stone-500 mt-1"></p>
+            </div>
+            <button onclick="closeCustomModal()" class="hidden md:block text-stone-400 text-xl font-bold cursor-pointer">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Size</label>
+            <div id="modal-sizes" class="grid grid-cols-3 gap-2"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Sponge Flavor</label>
+            <select id="modal-flavor" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm">
+              <option>Signature Vanilla Bean</option>
+              <option>Rich Belgian Chocolate</option>
+              <option>Classic Red Velvet</option>
+              <option>Butterscotch Caramel</option>
+              <option>Lemon Zest Sponge</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2 rounded-xl border border-stone-200 cursor-pointer">
+              <input type="checkbox" id="addon-candles" onchange="updateModalPrice()" class="accent-[#9D174D]" /> Sparkle Candles (+250)
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl border border-stone-200 cursor-pointer">
+              <input type="checkbox" id="addon-topper" onchange="updateModalPrice()" class="accent-[#9D174D]" /> Acrylic Topper (+450)
+            </label>
+          </div>
+          <input type="text" id="modal-message" placeholder="Message on cake (optional)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm" />
+          <div class="flex items-center gap-3 pt-2 border-t border-stone-100">
+            <div class="flex items-center border border-stone-200 rounded-xl">
+              <button type="button" onclick="changeModalQty(-1)" class="px-3 py-2 font-bold cursor-pointer">−</button>
+              <span id="modal-qty" class="px-3 font-bold text-sm">1</span>
+              <button type="button" onclick="changeModalQty(1)" class="px-3 py-2 font-bold cursor-pointer">+</button>
+            </div>
+            <button type="button" onclick="confirmAddToCart()" class="flex-1 bg-[#9D174D] text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+              Add • <span id="modal-total">Rs. 0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-4 border-b flex items-center justify-between bg-emerald-50">
+        <div>
+          <h3 class="font-display text-xl font-bold">Your Cake Cart 🛒</h3>
+          <p class="text-[11px] text-stone-600">50% Bank Transfer Advance or Cash on Delivery</p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-white font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        <div id="cart-items-container" class="space-y-3"></div>
+        <div id="checkout-form-section" class="hidden space-y-3 pt-3 border-t">
+          <div class="flex gap-2">
+            <input type="text" id="promo-input" placeholder="Promo code (RUU10 / SWEET500)" class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs uppercase" />
+            <button onclick="applyPromo()" class="bg-[#2D1B19] text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Apply</button>
+          </div>
+          <p id="promo-status" class="text-[11px] font-semibold"></p>
+          <input type="text" id="cust-name" placeholder="Full Name *" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm" />
+          <input type="tel" id="cust-phone" placeholder="Phone Number *" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="order-method" onchange="updateCartSummary()" class="px-2.5 py-2 rounded-xl border border-stone-200 text-xs font-semibold">
+              <option value="pickup">Pickup (Katulande)</option>
+              <option value="delivery">Delivery (+Rs. 350)</option>
+            </select>
+            <input type="date" id="order-date" class="px-2.5 py-2 rounded-xl border border-stone-200 text-xs font-semibold" />
+          </div>
+          <textarea id="cust-address" rows="2" placeholder="Delivery Address *" class="hidden w-full px-3 py-2 rounded-xl border border-stone-200 text-sm"></textarea>
+
+          <!-- Updated Payment Method Selector -->
+          <div>
+            <label for="payment-method" class="block text-xs font-bold mb-1">Payment Method</label>
+            <select id="payment-method" onchange="updateCartSummary()" class="w-full px-3 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/50 text-xs font-bold text-[#2D1B19]">
+              <option value="Bank Transfer (50% Advance)">🏦 Bank Transfer (50% Advance Deposit)</option>
+              <option value="Cash on Delivery">💵 Cash on Delivery / Pickup</option>
+            </select>
+          </div>
+
+          <div id="advance-info-box" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs space-y-1">
+            <div class="flex justify-between font-bold text-emerald-900">
+              <span>50% Advance to Transfer Now:</span>
+              <span id="cart-advance">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-stone-700">
+              <span>Remaining 50% on Delivery/Pickup:</span>
+              <span id="cart-balance">Rs. 0</span>
+            </div>
+            <p class="text-[10px] text-emerald-800 pt-1">Please send the bank transfer slip to WhatsApp <strong>077 985 3247</strong> to confirm your order.</p>
+          </div>
+        </div>
+      </div>
+      <div id="cart-footer" class="hidden p-4 border-t bg-stone-50 space-y-2.5">
+        <div class="text-xs space-y-1">
+          <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal">Rs. 0</span></div>
+          <div class="flex justify-between text-emerald-700"><span>Discount</span><span id="cart-discount">-Rs. 0</span></div>
+          <div class="flex justify-between"><span>Delivery</span><span id="cart-delivery">Rs. 0</span></div>
+          <div class="flex justify-between font-extrabold text-sm pt-1 border-t"><span>Total</span><span id="cart-total" class="text-[#9D174D]">Rs. 0</span></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="simulateCheckout()" class="bg-[#2D1B19] text-white font-bold py-2.5 rounded-xl text-xs cursor-pointer">Simulate Order ID</button>
+          <button onclick="sendWhatsAppOrder()" class="bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs cursor-pointer">WhatsApp Order</button>
+        </div>
+        <p id="sim-order-msg" class="hidden text-center text-xs font-bold text-emerald-800 bg-emerald-100 p-2 rounded-xl"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div id="track-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-display text-xl font-bold">Track Your Order 📦</h3>
+        <button onclick="closeTrackModal()" class="font-bold text-stone-400 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-stone-600">Enter your simulated Order ID (e.g., <strong>RC-2026-1024</strong>) to check status.</p>
+      <div class="flex gap-2">
+        <input type="text" id="track-input" placeholder="RC-2026-XXXX" class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm uppercase" />
+        <button onclick="runTrackOrder()" class="bg-[#9D174D] text-white px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer">Track</button>
+      </div>
+      <div id="track-result" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- AI Assistant Chatbox -->
+  <div id="chat-box" class="fixed bottom-20 md:bottom-20 right-4 z-50 hidden w-80 max-w-[92vw] bg-white rounded-3xl shadow-2xl border border-purple-100 overflow-hidden flex flex-col">
+    <div class="bg-[#9D174D] text-white p-3.5 flex justify-between items-center">
+      <div><p class="font-bold text-sm">🤖 Ruu Cake AI Assistant</p><p class="text-[10px] opacity-80">Instant answers • 24/7 demo</p></div>
+      <button onclick="toggleChat(false)" class="font-bold cursor-pointer">✕</button>
+    </div>
+    <div id="chat-messages" class="p-3.5 h-60 overflow-y-auto space-y-2 text-xs bg-stone-50">
+      <div class="bg-white p-2.5 rounded-2xl rounded-tl-none shadow-xs border">Hi! Ask me about our real custom cakes, 50% bank transfer advance, Cash on Delivery, or promo codes.</div>
+    </div>
+    <div class="p-2 flex flex-wrap gap-1 border-t bg-white">
+      <button onclick="quickChat('Payment methods?')" class="text-[10px] bg-purple-50 text-[#9D174D] px-2.5 py-1 rounded-full font-bold cursor-pointer">Payments</button>
+      <button onclick="quickChat('Promo codes?')" class="text-[10px] bg-purple-50 text-[#9D174D] px-2.5 py-1 rounded-full font-bold cursor-pointer">Promo codes</button>
+      <button onclick="quickChat('Delivery info?')" class="text-[10px] bg-purple-50 text-[#9D174D] px-2.5 py-1 rounded-full font-bold cursor-pointer">Delivery</button>
+      <button onclick="quickChat('Real cakes?')" class="text-[10px] bg-purple-50 text-[#9D174D] px-2.5 py-1 rounded-full font-bold cursor-pointer">Real cakes</button>
+    </div>
+    <form onsubmit="sendChat(event)" class="p-2 border-t flex gap-1.5 bg-white">
+      <input type="text" id="chat-input" placeholder="Type a question..." class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs" />
+      <button type="submit" class="bg-[#9D174D] text-white px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">Send</button>
+    </form>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-[#2D1B19] text-white text-xs font-bold px-5 py-3 rounded-full shadow-xl"></div>
+
+  <script>
+    const SHOP_WHATSAPP = "94779853247";
+
+    const products = [
+      // 7 NEW REAL RUU CAKE CREATIONS (Featured First)
+      { id: 24, name: "Joyeux Anniversaire Heart Bento Cake", category: "Signature Real Cakes", type: "cake", basePrice: 2200, rating: 5.0, reviews: 19, badge: "Real Bake • Bento", avail: "Pre-order 24h", desc: "Cute minimalist white bento cake piped with custom script and tiny pink & white sugar hearts.", image: "WhatsApp Image 2026-12-30 at 00.13.54.jpeg" },
+      { id: 25, name: "Lavender Butterfly Floral Amma Cake", category: "Signature Real Cakes", type: "cake", basePrice: 4600, rating: 5.0, reviews: 28, badge: "Real Bake • Floral", avail: "Pre-order 24h", desc: "Elegant tall buttercream cake adorned with fresh purple flowers, edible gold leaf, butterflies, and acrylic topper.", image: "WhatsApp Image 2026-12-30 at 00.13.53.jpeg" },
+      { id: 26, name: "Luxury Dad Chocolate Drip Celebration Cake", category: "Signature Real Cakes", type: "cake", basePrice: 5200, rating: 5.0, reviews: 31, badge: "Real Bake • Luxury", avail: "Pre-order 24h", desc: "Decadent cream cake with dark chocolate drip, fresh strawberries, gold leaf, chocolate bars, and custom topper.", image: "WhatsApp Image 2026-12-30 at 00.12.57 (1).jpeg" },
+      { id: 27, name: "Sky Blue Pearl & Baby's Breath Cake", category: "Signature Real Cakes", type: "cake", basePrice: 3500, rating: 4.9, reviews: 22, badge: "Real Bake • Aesthetic", avail: "Pre-order 24h", desc: "Serene sky-blue frosted cake decorated with glossy white pearls and delicate fresh baby's breath.", image: "WhatsApp Image 2026-12-30 at 00.12.57.jpeg" },
+      { id: 28, name: "Congrats Gold & Pearl Bento Cake", category: "Signature Real Cakes", type: "cake", basePrice: 2300, rating: 4.9, reviews: 17, badge: "Real Bake • Bento", avail: "Available Daily", desc: "Creamy minimalist bento cake finished with scattered white pearls and a shimmering gold Congrats topper.", image: "WhatsApp Image 2026-12-30 at 00.12.55 (2).jpeg" },
+      { id: 29, name: "Silver Sphere & Lilac 22nd Birthday Cake", category: "Signature Real Cakes", type: "cake", basePrice: 4100, rating: 5.0, reviews: 24, badge: "Real Bake • Trendy", avail: "Pre-order 24h", desc: "Modern white-and-purple cake topped with metallic silver spheres, matching candles, pearls, and custom name.", image: "WhatsApp Image 2026-12-30 at 00.12.55 (1).jpeg" },
+      { id: 30, name: "Golden Sunshine Rosette Buttercream Cake", category: "Signature Real Cakes", type: "cake", basePrice: 3800, rating: 4.9, reviews: 20, badge: "Real Bake • Classic", avail: "Pre-order 24h", desc: "Bright buttercream cake featuring a hand-piped orange sun motif, golden rosettes, and custom Sinhala greeting.", image: "WhatsApp Image 2026-12-30 at 00.12.55.jpeg" },
+
+      // Existing 23 Catalog Items
+      { id: 1, name: "Classic Strawberry Drip Birthday Cake", category: "Birthday Cakes", type: "cake", basePrice: 3600, rating: 4.9, reviews: 48, badge: "Best Seller", avail: "Pre-order 24h", desc: "Soft vanilla sponge layered with fresh strawberry compote, whipped cream, and white chocolate drip.", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, name: "Rainbow Unicorn Fantasy Cake", category: "Birthday Cakes", type: "cake", basePrice: 4500, rating: 5.0, reviews: 36, badge: "Kids Favorite", avail: "Pre-order 24h", desc: "Pastel buttercream swirls, edible gold horn, and rainbow vanilla layers made for magical birthdays.", image: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, name: "Pastel Floral Vintage Buttercream Cake", category: "Birthday Cakes", type: "cake", basePrice: 4200, rating: 4.9, reviews: 29, badge: "Trending", avail: "Pre-order 24h", desc: "Elegant hand-piped Lambeth vintage borders in blush and lavender with velvety buttercream.", image: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, name: "Funfetti Party Sprinkle Celebration Cake", category: "Birthday Cakes", type: "cake", basePrice: 3400, rating: 4.8, reviews: 31, badge: "Party Hit", avail: "Available Daily", desc: "Rainbow confetti baked into fluffy vanilla sponge with sweet cream cheese buttercream.", image: "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=800&q=80" },
+      { id: 5, name: "Red Velvet Cream Cheese Royale", category: "Birthday Cakes", type: "cake", basePrice: 4300, rating: 4.9, reviews: 51, badge: "Customer Love", avail: "Pre-order 24h", desc: "Crimson cocoa velvet layers paired with tangy, smooth cream cheese frosting.", image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=80" },
+      { id: 6, name: "Belgian Chocolate Truffle Gateau", category: "Chocolate & Truffle", type: "cake", basePrice: 4100, rating: 5.0, reviews: 64, badge: "Chef's Pick", avail: "Available Daily", desc: "Decadent dark cocoa sponge coated with silky Belgian chocolate ganache.", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" },
+      { id: 7, name: "Ferrero Rocher & Hazelnut Crunch Cake", category: "Chocolate & Truffle", type: "cake", basePrice: 4800, rating: 4.9, reviews: 42, badge: "Luxury", avail: "Pre-order 24h", desc: "Roasted hazelnut praline cream, Nutella filling, dark drip, and Ferrero Rocher chocolates.", image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80" },
+      { id: 8, name: "Salted Caramel & Lotus Biscoff Drip Cake", category: "Chocolate & Truffle", type: "cake", basePrice: 4600, rating: 4.9, reviews: 39, badge: "Popular", avail: "Pre-order 24h", desc: "Caramelized Biscoff layers, crunchy biscuit crumbs, and house-made salted caramel drip.", image: "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=800&q=80" },
+      { id: 9, name: "Black Forest Cherry Cream Gateau", category: "Chocolate & Truffle", type: "cake", basePrice: 3700, rating: 4.8, reviews: 27, badge: "Classic", avail: "Available Daily", desc: "Rich chocolate layers, dark sweet cherry compote, whipped cream, and chocolate shavings.", image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80" },
+      { id: 10, name: "New York Berry Baked Cheesecake", category: "Cheesecakes", type: "cake", basePrice: 4400, rating: 4.9, reviews: 33, badge: "Creamy", avail: "Pre-order 24h", desc: "Dense, velvety baked cheesecake over a buttery biscuit crust topped with fresh berries.", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80" },
+      { id: 11, name: "Tropical Mango Passionfruit Cheesecake", category: "Cheesecakes", type: "cake", basePrice: 4200, rating: 4.8, reviews: 24, badge: "Tropical", avail: "Available Daily", desc: "Refreshing no-bake mango cream cheese mousse finished with tangy passionfruit glaze.", image: "https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=800&q=80" },
+      { id: 12, name: "Vanilla Rose Swirl Cupcake Box", category: "Cupcakes", type: "cupcake", basePrice: 1800, rating: 4.9, reviews: 44, badge: "Box of 6", avail: "Available Daily", desc: "Fluffy Madagascar vanilla cupcakes topped with pastel rose-piped buttercream.", image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80" },
+      { id: 13, name: "Double Chocolate Oreo Cupcakes", category: "Cupcakes", type: "cupcake", basePrice: 2100, rating: 5.0, reviews: 57, badge: "Top Rated", avail: "Available Daily", desc: "Moist dark chocolate cupcakes crowned with cookies-and-cream frosting and mini Oreo.", image: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=80" },
+      { id: 14, name: "Red Velvet & Cream Cheese Cupcakes", category: "Cupcakes", type: "cupcake", basePrice: 2000, rating: 4.9, reviews: 38, badge: "Best Seller", avail: "Available Daily", desc: "Soft red velvet cupcakes swirled with rich cream cheese frosting and cake crumbs.", image: "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=800&q=80" },
+      { id: 15, name: "Salted Caramel & Pecan Cupcakes", category: "Cupcakes", type: "cupcake", basePrice: 2200, rating: 4.8, reviews: 22, badge: "Gourmet", avail: "Pre-order 24h", desc: "Brown sugar sponge filled with gooey caramel center and topped with toasted pecans.", image: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=800&q=80" },
+      { id: 16, name: "Rainbow Funfetti Party Cupcakes", category: "Cupcakes", type: "cupcake", basePrice: 1850, rating: 4.9, reviews: 30, badge: "Kids Party", avail: "Available Daily", desc: "Colorful sprinkle-studded vanilla cupcakes topped with pastel buttercream clouds.", image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=800&q=80" },
+      { id: 17, name: "Mocha Espresso & Chocolate Cupcakes", category: "Cupcakes", type: "cupcake", basePrice: 2150, rating: 4.8, reviews: 26, badge: "Coffee Lover", avail: "Available Daily", desc: "Espresso-infused chocolate sponge topped with whipped mocha ganache and cocoa nibs.", image: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80" },
+      { id: 18, name: "Classic Butter Cake", category: "Simple & Everyday", type: "cake", basePrice: 2200, rating: 4.9, reviews: 41, badge: "Everyday", avail: "Available Daily", desc: "Golden, tender Sri Lankan-style butter cake baked with real butter—perfect with evening tea.", image: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=800&q=80" },
+      { id: 19, name: "Simple Vanilla Sponge Cupcakes", category: "Simple & Everyday", type: "cupcake", basePrice: 1400, rating: 4.8, reviews: 35, badge: "Budget Friendly", avail: "Available Daily", desc: "Light, fluffy vanilla cupcakes with a minimalist swirl of classic buttercream.", image: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=800&q=80" },
+      { id: 20, name: "Soft Chocolate Tea Cake", category: "Simple & Everyday", type: "cake", basePrice: 2500, rating: 4.9, reviews: 29, badge: "Tea Time", avail: "Available Daily", desc: "Moist single-layer cocoa loaf cake dusted with icing sugar for everyday cravings.", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" },
+      { id: 21, name: "Minimalist Ribbon Cake", category: "Simple & Everyday", type: "cake", basePrice: 2600, rating: 4.8, reviews: 27, badge: "Local Classic", avail: "Available Daily", desc: "Soft pink and vanilla ribbon layers topped with light, smooth butter icing.", image: "https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=800&q=80" },
+      { id: 22, name: "Lemon Drizzle Simple Cupcakes", category: "Simple & Everyday", type: "cupcake", basePrice: 1550, rating: 4.7, reviews: 18, badge: "Fresh & Zesty", avail: "Available Daily", desc: "Bright lemon-scented sponge cupcakes finished with a light citrus sugar glaze.", image: "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=800&q=80" },
+      { id: 23, name: "Marble Swirl Everyday Cake", category: "Simple & Everyday", type: "cake", basePrice: 2400, rating: 4.8, reviews: 23, badge: "Family Favorite", avail: "Available Daily", desc: "Classic swirled vanilla and rich cocoa batter baked to a soft, buttery crumb.", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    const faqs = [
+      { q: "How do the payment methods work?", a: "We accept Bank Transfer with a 50% advance deposit (remaining 50% paid on delivery/pickup) or Cash on Delivery (COD) for local orders." },
+      { q: "How far in advance should I order?", a: "Simple & Everyday bakes are available daily. Custom birthday and signature cakes require 24 hours' notice." },
+      { q: "Do you deliver outside Dekatana?", a: "Yes, local delivery starts at Rs. 350 around Katulande and Dekatana. Bakery pickup is free." },
+      { q: "Which promo codes are currently active?", a: "Use RUU10 for 10% off any order, or SWEET500 for Rs. 500 off orders above Rs. 3,000." }
+    ];
+
+    let reviews = [
+      { name: "Nethmi Jayawardena", item: "Lavender Butterfly Floral Amma Cake", rating: 5, date: "2 days ago", comment: "The fresh purple flowers and butterflies looked even prettier in person! Super smooth 50% advance booking." },
+      { name: "Kasun Bandara", item: "Luxury Dad Chocolate Drip Cake", rating: 5, date: "1 week ago", comment: "Ordered for my dad's birthday—rich taste and right on time in Dekatana!" }
+    ];
+
+    let selectedCategory = "All";
+    let showWishlistOnly = false;
+    let wishlist = [];
+    let cart = [];
+    let promoDiscount = 0;
+    let appliedPromo = "";
+    let currentModalProduct = null;
+    let selectedSizeIndex = 0;
+    let modalQty = 1;
+
+    const cakeSizes = [{ label: "500g / Mini", multiplier: 0.65 }, { label: "1 kg", multiplier: 1 }, { label: "2 kg", multiplier: 1.85 }];
+    const cupcakeSizes = [{ label: "Box of 6", multiplier: 1 }, { label: "Box of 12", multiplier: 1.9 }, { label: "Box of 24", multiplier: 3.6 }];
+
+    function init() {
+      renderCategories();
+      filterProducts();
+      renderReviews();
+      renderFaqs();
+      const t = new Date(); t.setDate(t.getDate() + 1);
+      document.getElementById("order-date").value = t.toISOString().split("T")[0];
+    }
+
+    function renderCategories() {
+      const cats = ["All", "Signature Real Cakes", "Simple & Everyday", "Birthday Cakes", "Chocolate & Truffle", "Cheesecakes", "Cupcakes"];
+      document.getElementById("category-tabs").innerHTML = cats.map(cat => {
+        const count = cat === "All" ? products.length : products.filter(p => p.category === cat).length;
+        const active = selectedCategory === cat && !showWishlistOnly;
+        return `<button onclick="selectCategory('${cat}')" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer ${active ? 'bg-[#9D174D] text-white shadow-md' : 'bg-white text-[#2D1B19] border border-stone-200'}">${cat} (${count})</button>`;
+      }).join("");
+    }
+
+    function selectCategory(cat) { selectedCategory = cat; showWishlistOnly = false; renderCategories(); filterProducts(); }
+    function toggleWishlistOnly() { showWishlistOnly = !showWishlistOnly; renderCategories(); filterProducts(); }
+    function resetFilters() { selectedCategory = "All"; showWishlistOnly = false; document.getElementById("search-input").value = ""; renderCategories(); filterProducts(); }
+
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
+      else wishlist.push(id);
+      document.getElementById("wishlist-badge").textContent = wishlist.length;
+      filterProducts();
+    }
+
+    function filterProducts() {
+      const q = document.getElementById("search-input").value.toLowerCase().trim();
+      const sort = document.getElementById("sort-select").value;
+      let list = products.filter(p => {
+        const okCat = showWishlistOnly ? wishlist.includes(p.id) : (selectedCategory === "All" || p.category === selectedCategory);
+        const okQ = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+      if (sort === "price-low") list.sort((a, b) => a.basePrice - b.basePrice);
+      if (sort === "price-high") list.sort((a, b) => b.basePrice - a.basePrice);
+      if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
+
+      const grid = document.getElementById("product-grid");
+      const empty = document.getElementById("empty-state");
+      if (!list.length) { grid.innerHTML = ""; empty.classList.remove("hidden"); return; }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(p => {
+        const liked = wishlist.includes(p.id);
+        return `
+          <div class="bg-white/95 rounded-3xl overflow-hidden border border-white shadow-sm card-hover flex flex-col">
+            <div class="relative h-56 overflow-hidden bg-emerald-50">
+              <img src="${p.image}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 ${p.category === 'Signature Real Cakes' ? 'bg-amber-500 text-[#2D1B19]' : 'bg-[#9D174D] text-white'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs">${p.badge}</span>
+              <button onclick="toggleWishlist(${p.id})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 text-sm font-bold shadow cursor-pointer ${liked ? 'text-rose-600' : 'text-stone-400'}">♥</button>
+              <span class="absolute bottom-2 left-3 bg-emerald-900/80 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full">${p.avail}</span>
+              <span class="absolute bottom-2 right-3 bg-white/95 text-[11px] font-bold px-2 py-0.5 rounded-full">★ ${p.rating}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">${p.category}</p>
+                <h3 class="font-display text-lg font-bold leading-snug mt-0.5">${p.name}</h3>
+                <p class="text-xs text-stone-600 mt-1 line-clamp-2">${p.desc}</p>
+              </div>
+              <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] text-stone-400 block">${p.type === 'cupcake' ? 'Box of 6' : '1 kg / Standard'}</span>
+                  <span class="text-base font-extrabold">Rs. ${p.basePrice.toLocaleString()}</span>
+                </div>
+                <button onclick="openCustomModal(${p.id})" class="bg-[#9D174D] hover:bg-pink-900 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">Customize +</button>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function openCustomModal(id) {
+      currentModalProduct = products.find(p => p.id === id);
+      selectedSizeIndex = currentModalProduct.type === "cupcake" ? 0 : 1;
+      modalQty = 1;
+      document.getElementById("modal-img").src = currentModalProduct.image;
+      document.getElementById("modal-title").textContent = currentModalProduct.name;
+      document.getElementById("modal-desc").textContent = currentModalProduct.desc;
+      document.getElementById("addon-candles").checked = false;
+      document.getElementById("addon-topper").checked = false;
+      document.getElementById("modal-message").value = "";
+      document.getElementById("modal-qty").textContent = "1";
+      renderModalSizes();
+      updateModalPrice();
+      const m = document.getElementById("custom-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function closeCustomModal() { const m = document.getElementById("custom-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+    function renderModalSizes() {
+      const sizes = currentModalProduct.type === "cupcake" ? cupcakeSizes : cakeSizes;
+      document.getElementById("modal-sizes").innerHTML = sizes.map((s, i) => {
+        const pr = Math.round((currentModalProduct.basePrice * s.multiplier) / 50) * 50;
+        return `<button type="button" onclick="selectedSizeIndex=${i};renderModalSizes();updateModalPrice();" class="p-2 rounded-xl border text-xs cursor-pointer ${i === selectedSizeIndex ? 'border-[#9D174D] bg-pink-50 text-[#9D174D] font-bold' : 'border-stone-200'}">${s.label}<br>Rs. ${pr.toLocaleString()}</button>`;
+      }).join("");
+    }
+    function changeModalQty(d) { modalQty = Math.max(1, modalQty + d); document.getElementById("modal-qty").textContent = modalQty; updateModalPrice(); }
+    function getUnitPrice() {
+      const sizes = currentModalProduct.type === "cupcake" ? cupcakeSizes : cakeSizes;
+      let p = Math.round((currentModalProduct.basePrice * sizes[selectedSizeIndex].multiplier) / 50) * 50;
+      if (document.getElementById("addon-candles").checked) p += 250;
+      if (document.getElementById("addon-topper").checked) p += 450;
+      return p;
+    }
+    function updateModalPrice() { document.getElementById("modal-total").textContent = "Rs. " + (getUnitPrice() * modalQty).toLocaleString(); }
+    function confirmAddToCart() {
+      const sizes = currentModalProduct.type === "cupcake" ? cupcakeSizes : cakeSizes;
+      const addons = [];
+      if (document.getElementById("addon-candles").checked) addons.push("Candles");
+      if (document.getElementById("addon-topper").checked) addons.push("Topper");
+      cart.push({ id: Date.now() + Math.random(), name: currentModalProduct.name, image: currentModalProduct.image, size: sizes[selectedSizeIndex].label, flavor: document.getElementById("modal-flavor").value, addons, message: document.getElementById("modal-message").value.trim(), unitPrice: getUnitPrice(), qty: modalQty });
+      closeCustomModal();
+      updateCartUI();
+      showToast("Added to cart!");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cart-drawer").classList.toggle("hidden", !open);
+      if (open) updateCartUI();
+    }
+    function updateCartQty(id, d) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += d;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+    function applyPromo() {
+      const code = document.getElementById("promo-input").value.trim().toUpperCase();
+      const sub = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const st = document.getElementById("promo-status");
+      if (code === "RUU10") { promoDiscount = Math.round(sub * 0.1); appliedPromo = "RUU10"; st.textContent = "Applied RUU10 (10% off)!"; st.className = "text-[11px] font-bold text-emerald-700"; }
+      else if (code === "SWEET500" && sub >= 3000) { promoDiscount = 500; appliedPromo = "SWEET500"; st.textContent = "Applied SWEET500 (Rs. 500 off)!"; st.className = "text-[11px] font-bold text-emerald-700"; }
+      else { promoDiscount = 0; appliedPromo = ""; st.textContent = "Invalid code or minimum Rs. 3,000 required for SWEET500."; st.className = "text-[11px] font-bold text-rose-600"; }
+      updateCartSummary();
+    }
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cart-badge").textContent = count;
+      document.getElementById("mobile-cart-count").textContent = count;
+      const box = document.getElementById("cart-items-container");
+      const form = document.getElementById("checkout-form-section");
+      const foot = document.getElementById("cart-footer");
+      if (!cart.length) {
+        box.innerHTML = `<div class="text-center py-10"><p class="text-4xl">🧁</p><p class="text-sm font-bold mt-2">Your cart is empty</p></div>`;
+        form.classList.add("hidden"); foot.classList.add("hidden"); return;
+      }
+      form.classList.remove("hidden"); foot.classList.remove("hidden");
+      box.innerHTML = cart.map(i => `
+        <div class="flex gap-3 p-2.5 rounded-2xl border border-stone-200 bg-stone-50">
+          <img src="${i.image}" class="w-14 h-14 rounded-xl object-cover" />
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-xs truncate">${i.name}</p>
+            <p class="text-[10px] text-stone-500">${i.size} • ${i.flavor}</p>
+            <div class="flex items-center justify-between mt-1.5">
+              <div class="flex items-center border rounded-lg bg-white text-xs">
+                <button onclick="updateCartQty(${i.id},-1)" class="px-2 py-0.5 font-bold cursor-pointer">−</button>
+                <span class="px-2 font-bold">${i.qty}</span>
+                <button onclick="updateCartQty(${i.id},1)" class="px-2 py-0.5 font-bold cursor-pointer">+</button>
+              </div>
+              <span class="text-xs font-extrabold">Rs. ${(i.unitPrice * i.qty).toLocaleString()}</span>
+            </div>
+          </div>
+        </div>`).join("");
+      updateCartSummary();
+    }
+    function updateCartSummary() {
+      const sub = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const isDel = document.getElementById("order-method").value === "delivery";
+      document.getElementById("cust-address").classList.toggle("hidden", !isDel);
+      const del = isDel ? 350 : 0;
+      const tot = Math.max(0, sub - promoDiscount + del);
+      document.getElementById("cart-subtotal").textContent = "Rs. " + sub.toLocaleString();
+      document.getElementById("cart-discount").textContent = "-Rs. " + promoDiscount.toLocaleString();
+      document.getElementById("cart-delivery").textContent = "Rs. " + del.toLocaleString();
+      document.getElementById("cart-total").textContent = "Rs. " + tot.toLocaleString();
+
+      const payMethod = document.getElementById("payment-method").value;
+      const advBox = document.getElementById("advance-info-box");
+      if (payMethod.includes("50% Advance")) {
+        const adv = Math.ceil(tot / 2);
+        const bal = tot - adv;
+        document.getElementById("cart-advance").textContent = "Rs. " + adv.toLocaleString();
+        document.getElementById("cart-balance").textContent = "Rs. " + bal.toLocaleString();
+        advBox.classList.remove("hidden");
+      } else {
+        advBox.classList.add("hidden");
+      }
+    }
+    function simulateCheckout() {
+      const oid = "RC-2026-" + Math.floor(1000 + Math.random() * 9000);
+      const msg = document.getElementById("sim-order-msg");
+      msg.textContent = `Simulated Order Created: ${oid} (use Track to preview!)`;
+      msg.classList.remove("hidden");
+    }
+    function sendWhatsAppOrder() {
+      const name = document.getElementById("cust-name").value.trim() || "Customer";
+      const phone = document.getElementById("cust-phone").value.trim() || "N/A";
+      const date = document.getElementById("order-date").value;
+      const pay = document.getElementById("payment-method").value;
+      const totText = document.getElementById("cart-total").textContent;
+      const lines = [`🎂 *NEW ORDER — RUU CAKE*`, `Name: ${name}`, `Phone: ${phone}`, `Date: ${date}`, `Payment: ${pay}`, `---`];
+      cart.forEach((i, idx) => lines.push(`${idx + 1}. ${i.name} (${i.size}, ${i.flavor}) x${i.qty} = Rs. ${(i.unitPrice * i.qty).toLocaleString()}`));
+      if (appliedPromo) lines.push(`Promo: ${appliedPromo} (-Rs. ${promoDiscount})`);
+      lines.push(`Total: ${totText}`);
+      if (pay.includes("50% Advance")) {
+        lines.push(`50% Advance to Transfer: ${document.getElementById("cart-advance").textContent}`);
+        lines.push(`Balance on Delivery/Pickup: ${document.getElementById("cart-balance").textContent}`);
+      }
+      window.location.href = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(lines.join("
+"))}`;
+    }
+
+    function openTrackModal() { const m = document.getElementById("track-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function closeTrackModal() { const m = document.getElementById("track-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+    function runTrackOrder() {
+      const id = document.getElementById("track-input").value.trim().toUpperCase() || "RC-2026-1024";
+      const r = document.getElementById("track-result");
+      r.classList.remove("hidden");
+      r.innerHTML = `<p class="font-bold text-emerald-900">Order ${id}</p><p>✅ Order Confirmed</p><p>🥣 Baking Fresh in Dekatana</p><p>⏳ Ready for Pickup / Delivery Soon</p>`;
+    }
+
+    function toggleChat(open) { document.getElementById("chat-box").classList.toggle("hidden", !open); }
+    function replyChat(q) {
+      const t = q.toLowerCase();
+      if (t.includes("pay") || t.includes("bank") || t.includes("cash") || t.includes("advance")) return "We accept Bank Transfer (50% advance to confirm, 50% on delivery/pickup) and Cash on Delivery!";
+      if (t.includes("promo") || t.includes("discount")) return "Use RUU10 for 10% off, or SWEET500 for Rs. 500 off orders above Rs. 3,000!";
+      if (t.includes("deliver")) return "Pickup at 10/1 Katulande, Dekatana is free. Local delivery is Rs. 350.";
+      if (t.includes("real")) return "Check out the 'Signature Real Cakes' tab to see our 7 actual photos from the Ruu Cake kitchen!";
+      return "We bake 30 custom and everyday designs! Message us on WhatsApp at 077 985 3247.";
+    }
+    function quickChat(text) { appendChat(text, true); appendChat(replyChat(text), false); }
+    function sendChat(e) { e.preventDefault(); const i = document.getElementById("chat-input"); const v = i.value.trim(); if (!v) return; i.value = ""; appendChat(v, true); appendChat(replyChat(v), false); }
+    function appendChat(msg, user) {
+      const c = document.getElementById("chat-messages");
+      c.innerHTML += `<div class="p-2.5 rounded-2xl ${user ? 'bg-[#9D174D] text-white ml-8 rounded-tr-none' : 'bg-white border mr-8 rounded-tl-none'}">${msg}</div>`;
+      c.scrollTop = c.scrollHeight;
+    }
+
+    function renderFaqs() {
+      document.getElementById("faq-list").innerHTML = faqs.map(f => `
+        <details class="glass rounded-2xl p-4 border border-white/80 cursor-pointer">
+          <summary class="font-bold text-sm">${f.q}</summary>
+          <p class="text-xs text-stone-700 mt-2">${f.a}</p>
+        </details>`).join("");
+    }
+    function setRating(s) {
+      document.getElementById("rev-rating").value = s;
+      document.querySelectorAll("#star-selector span").forEach(sp => {
+        sp.className = parseInt(sp.getAttribute("data-star"), 10) <= s ? "text-amber-500" : "text-stone-300";
+      });
+    }
+    function submitReview(e) {
+      e.preventDefault();
+      reviews.unshift({ name: document.getElementById("rev-name").value.trim(), item: document.getElementById("rev-item").value.trim() || "Custom Cake", rating: parseInt(document.getElementById("rev-rating").value, 10), date: "Just now", comment: document.getElementById("rev-comment").value.trim() });
+      document.getElementById("review-form").reset(); setRating(5); renderReviews(); showToast("Review posted!");
+    }
+    function renderReviews() {
+      document.getElementById("reviews-list").innerHTML = reviews.map(r => `
+        <div class="glass p-4 rounded-2xl border border-white/80">
+          <div class="flex justify-between text-xs">
+            <strong>${r.name}</strong>
+            <span class="text-amber-500">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+          </div>
+          <p class="text-[11px] text-[#9D174D] font-semibold">${r.item} • ${r.date}</p>
+          <p class="text-xs text-stone-700 mt-1">"${r.comment}"</p>
+        </div>`).join("");
+    }
+    function subscribeNewsletter(e) { e.preventDefault(); document.getElementById("news-email").value = ""; showToast("Welcome to the Ruu Cake Club!"); }
+    function submitInquiry(e) {
+      e.preventDefault();
+      const n = document.getElementById("inq-name").value.trim();
+      const p = document.getElementById("inq-phone").value.trim();
+      const m = document.getElementById("inq-msg").value.trim();
+      window.location.href = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(`Hi Ruu Cake! Inquiry from ${n} (${p}): ${m}`)}`;
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast"); t.textContent = msg; t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+    init();
+  </script>
+</body>
+</html>
